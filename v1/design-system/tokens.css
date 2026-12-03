@@ -1,0 +1,135 @@
+/* =====================================================================
+   LEMBRA — Design Tokens v3 "Brasa" (redesign 03/12/2026)
+   Fonte única da verdade. Todo componente usa só var(--*).
+   Contraste: todos os pares texto/fundo listados em DESIGN-SYSTEM.md §2 (AA ≥ 4.5:1;
+   texto grande ≥ 3:1). Escuro = PRETO de verdade, nunca marrom.
+   ===================================================================== */
+
+/* ---------- Fontes (self-host, OFL) ---------- */
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-display:swap;
+  src:url("fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-display:swap;
+  src:url("fonts/bricolage-grotesque-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Nunito";font-style:normal;font-weight:200 1000;font-display:swap;
+  src:url("fonts/nunito-latin-wght-normal.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Nunito";font-style:normal;font-weight:200 1000;font-display:swap;
+  src:url("fonts/nunito-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  /* ---------- Paleta crua (não usar direto em componente) ---------- */
+  --laranja-50:#FFF7F0; --laranja-100:#FFEEDF; --laranja-200:#FFDCC2; --laranja-300:#FFB27A;
+  --laranja-400:#FF8A3D; --laranja-500:#FF6B1A; --laranja-600:#E2570E; --laranja-700:#C2470A;
+  --laranja-800:#9A3A07; --laranja-900:#5E2304;
+  --tinta-900:#241309; --tinta-700:#5C3D2E; --tinta-500:#7E5A48; --tinta-300:#C9B3A5; --tinta-100:#F1E3D8;
+  --preto-0:#0A0A0A; --preto-1:#161616; --preto-2:#1F1F1F; --preto-3:#2A2A2A; --preto-4:#3A3A3A;
+  --ouro-500:#F2B84B; --ouro-700:#8F5600;
+
+  /* ---------- Semântica — CLARO ---------- */
+  --bg:#FFF7F0;            /* creme da marca */
+  --bg-elev:#FFFFFF;       /* cards */
+  --surface-2:#FFEEDF;     /* campos, chips, trilhos */
+  --surface-3:#FFE3CC;     /* hover/pressed */
+  --line:#F1DFD0;          /* bordas 1px */
+  --line-strong:#E3C7B2;
+  --text:#241309;          /* 16.9:1 em --bg */
+  --text-2:#5C3D2E;        /* 9.2:1 */
+  --text-3:#7E5A48;        /* 5.75:1 — mínimo para legendas */
+  --text-on-brand:#FFFFFF;
+  --brand:#FF6B1A;         /* SÓ preenchimento decorativo/ícone/ilustração — nunca fundo de texto pequeno */
+  --brand-ink:#B8430A;     /* texto/ícone laranja sobre claro: 5.15:1 */
+  --brand-strong:#C2470A;  /* fundo de botão primário: branco 5.0:1 */
+  --brand-lip:#8E3307;     /* "lábio" 3D do botão */
+  --brand-soft:#FFE7D4;    /* fundo de destaque suave (texto --laranja-800 5.9:1) */
+  --brand-soft-ink:#9A3A07;
+  --hero-a:#B8430A; --hero-b:#E2570E; /* gradiente do cartão herói (texto branco ≥18px bold) */
+  --success:#1E7A4E; --success-soft:#E1F4EA;
+  --warning:#8F5600; --warning-soft:#FFF1D6;
+  --danger:#B42323;  --danger-soft:#FDE4E2;
+  --info:#2457B8;    --info-soft:#E3ECFB;
+  --ouro:#F2B84B;    --ouro-ink:#8F5600;
+  --overlay:rgba(36,19,9,.42);
+  --focus:#2457B8;
+
+  /* Categorias (agenda, finanças, listas) — família quente, sem arco-íris */
+  --cat-1:#FF6B1A; /* laranja   — padrão / moradia */
+  --cat-2:#E9A800; /* mostarda  — mercado */
+  --cat-3:#B8430A; /* terracota — transporte */
+  --cat-4:#7A8F3A; /* oliva     — saúde */
+  --cat-5:#8A4F7D; /* ameixa    — lazer */
+  --cat-6:#4E6E8E; /* ardósia   — trabalho/educação */
+  --cat-7:#D9826B; /* salmão    — pessoas */
+  --cat-8:#B9A08C; /* areia     — outros */
+  --ciclo-menstruacao:#D2475A; --ciclo-fertil:#7A8F3A; --ciclo-ovulacao:#E9A800; --ciclo-neutro:#F1DFD0;
+
+  /* ---------- Tipografia ---------- */
+  --font-display:"Bricolage Grotesque","Nunito",system-ui,sans-serif;
+  --font-body:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  /* escala (8 tamanhos — substitui os 26 atuais) */
+  --t-hero:40px;   --lh-hero:44px;   /* landing / número grande do saldo */
+  --t-display:32px;--lh-display:36px;/* título de tela */
+  --t-title:24px;  --lh-title:30px;  /* título de seção grande / sheet */
+  --t-headline:19px;--lh-headline:26px;/* título de card */
+  --t-body:16px;   --lh-body:24px;   /* texto padrão, inputs (16 evita zoom iOS) */
+  --t-callout:15px;--lh-callout:22px;
+  --t-sub:14px;    --lh-sub:20px;
+  --t-caption:12.5px;--lh-caption:16px;/* MÍNIMO absoluto */
+  --w-regular:500; --w-medium:600; --w-bold:750; --w-black:850;
+
+  /* ---------- Espaço (base 4) ---------- */
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:20px; --s-6:24px; --s-7:32px; --s-8:40px; --s-9:56px; --s-10:72px;
+  --gutter:20px;          /* margem lateral de tela */
+  --tap:48px;             /* alvo mínimo de toque */
+
+  /* ---------- Raio (5 valores — substitui ~15) ---------- */
+  --r-xs:8px; --r-sm:12px; --r-md:18px; --r-lg:24px; --r-xl:32px; --r-pill:999px;
+
+  /* ---------- Elevação ---------- */
+  --e-0:none;
+  --e-1:0 1px 2px rgba(94,35,4,.06),0 1px 1px rgba(94,35,4,.04);
+  --e-2:0 4px 14px -4px rgba(94,35,4,.14),0 2px 4px rgba(94,35,4,.05);
+  --e-3:0 18px 40px -12px rgba(94,35,4,.28),0 4px 10px rgba(94,35,4,.08);
+  --e-brand:0 10px 24px -8px rgba(226,87,14,.55);
+
+  /* ---------- Movimento ---------- */
+  --d-instant:90ms; --d-fast:160ms; --d-base:240ms; --d-slow:380ms; --d-hero:620ms;
+  --ease-out:cubic-bezier(.2,.8,.2,1);
+  --ease-in-out:cubic-bezier(.65,0,.35,1);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+
+  /* ---------- Camadas ---------- */
+  --z-tabbar:20; --z-fab:25; --z-sheet:40; --z-modal:50; --z-toast:60; --z-celebra:70;
+
+  color-scheme:light;
+}
+
+/* ---------- Semântica — ESCURO (preto puro) ---------- */
+:root[data-theme="dark"]{
+  --bg:#0A0A0A; --bg-elev:#161616; --surface-2:#1F1F1F; --surface-3:#2A2A2A;
+  --line:#262626; --line-strong:#3A3A3A;
+  --text:#F7F2EE; --text-2:#C9BFB8; --text-3:#A39890; /* 6.4:1 em #161616 */
+  --text-on-brand:#1A0A00;
+  --brand:#FF7A2E; --brand-ink:#FF8A3D; --brand-strong:#FF7A2E; --brand-lip:#B8430A;
+  --brand-soft:#2A1608; --brand-soft-ink:#FFB27A;
+  --hero-a:#E2570E; --hero-b:#FF7A2E; /* escuro: herói laranja vivo com texto preto (7.4:1) */
+  --success:#5BD69A; --success-soft:#0F2A1D;
+  --warning:#F2B84B; --warning-soft:#1F1B12;
+  --danger:#FF6B6B;  --danger-soft:#2E1212;
+  --info:#7FA8FF;    --info-soft:#121D33;
+  --ouro:#F2B84B; --ouro-ink:#F2B84B;
+  --overlay:rgba(0,0,0,.66);
+  --focus:#7FA8FF;
+  --cat-3:#E0703A; --cat-5:#B57AA8; --cat-6:#7FA0C2; --cat-8:#8C7A6C;
+  --ciclo-neutro:#2A2A2A;
+  --e-1:0 0 0 1px #222; --e-2:0 0 0 1px #262626; --e-3:0 0 0 1px #2E2E2E,0 24px 48px -12px rgba(0,0,0,.8);
+  --e-brand:0 10px 28px -10px rgba(255,122,46,.45);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]):not([data-theme="dark"]){ /* espelha o bloco acima via JS: app seta data-theme */ } }
+
+@media (prefers-reduced-motion:reduce){
+  :root{ --d-instant:0ms; --d-fast:0ms; --d-base:0ms; --d-slow:0ms; --d-hero:0ms; }
+}

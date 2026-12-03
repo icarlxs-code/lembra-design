@@ -1,0 +1,139 @@
+/* =====================================================================
+   Lembra v2 "Chama" — design tokens (dark-first)
+   :root = ESCURO (padrão). [data-theme="light"] = claro.
+   Todo texto passa AA (>= 4.5:1) sobre a superfície onde ele mora.
+   ===================================================================== */
+@font-face{font-family:"Unbounded";src:url("fonts/unbounded-latin-wght-normal.woff2") format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Unbounded";src:url("fonts/unbounded-latin-ext-wght-normal.woff2") format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Jakarta";src:url("fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Jakarta";src:url("fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2") format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  color-scheme:dark;
+  /* ---------- tipografia ---------- */
+  --font-display:"Unbounded",ui-rounded,system-ui,sans-serif;   /* títulos e NÚMEROS grandes */
+  --font-body:"Jakarta",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --t-hero:56px;  --lh-hero:1.0;   /* números gigantes: saldo, ofensiva, XP */
+  --t-display:34px; --lh-display:1.06;
+  --t-title:24px; --lh-title:1.15;
+  --t-headline:18px; --lh-headline:1.3;
+  --t-body:16px; --lh-body:1.45;
+  --t-sub:14px; --lh-sub:1.4;
+  --t-caption:12px; --lh-caption:1.35;
+  --t-micro:11px;
+  --track-display:-.035em; --track-caps:.08em;
+
+  /* ---------- espaço / raio ---------- */
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:20px;--s-6:24px;--s-7:32px;--s-8:40px;--s-9:56px;
+  --gutter:16px; --bento-gap:10px;
+  --r-xs:10px;--r-s:14px;--r-m:20px;--r-l:26px;--r-xl:32px;--r-pill:999px;
+  --tap:48px;
+
+  /* ---------- paleta-fonte (não use direto em texto sem checar) ---------- */
+  --brasa:#FF6B1A;    /* laranja oficial do sino */
+  --brasa-2:#FF8A3D;
+  --magma:#FF3D6E;    /* combos, “quente” */
+  --ouro:#FFC233;     /* XP, moedas, recompensas */
+  --lima:#C6F432;     /* concluído — o “clique” de dopamina */
+  --violeta:#A78BFA;  /* assistente (IA) */
+  --ciano:#38E1FF;    /* agenda/tempo */
+  --rosa:#FF7EB6;     /* ciclo */
+
+  /* ---------- superfícies (ESCURO) ---------- */
+  --bg:#0A0A0B;
+  --bg-2:#111114;
+  --surface:#16161A;            /* card sólido */
+  --surface-2:#1E1E24;
+  --glass:rgba(255,255,255,.06);
+  --glass-2:rgba(255,255,255,.10);
+  --glass-line:rgba(255,255,255,.09);
+  --glass-hi:rgba(255,255,255,.14);   /* borda superior “luz” */
+  --blur:22px;
+  --scrim:rgba(0,0,0,.62);
+
+  /* ---------- texto (ESCURO) — contrastes medidos sobre --surface #16161A ---------- */
+  --text:#FFFFFF;          /* 18.1:1 */
+  --text-2:#C9C9D1;        /* 11.4:1 */
+  --text-3:#9D9DA8;        /*  6.7:1  (mínimo para texto) */
+  --text-on-brand:#140600; /* sobre botões gradiente: 6.0–7.6:1 */
+  --ink-brasa:#FF8A3D;     /* texto laranja sobre escuro: 8.4:1 */
+  --ink-ouro:#FFC233;      /* 11.2:1 */
+  --ink-lima:#C6F432;      /* 14.1:1 */
+  --ink-violeta:#A78BFA;   /* 6.6:1 */
+  --ink-magma:#FF5C8A;     /* 6.1:1 */
+  --ink-ciano:#38E1FF;     /* 11.5:1 */
+  --ink-rosa:#FF8CC0;
+  --danger:#FF6B6B; --success:#C6F432; --warning:#FFC233;
+
+  /* ---------- gradientes ---------- */
+  --g-brand:linear-gradient(135deg,#FF8A1F 0%,#FF5A2A 55%,#FF3D6E 100%);
+  --g-xp:linear-gradient(90deg,#FFC233,#FF8A1F 60%,#FF3D6E);
+  --g-done:linear-gradient(135deg,#E2FF6B,#C6F432 45%,#5BE38B);
+  --g-ai:linear-gradient(135deg,#A78BFA,#6D7CFF 60%,#38E1FF);
+  --g-money:linear-gradient(135deg,#5BE38B,#38E1FF);
+  --g-cycle:linear-gradient(135deg,#FF8CC0,#C084FC);
+  --g-text:linear-gradient(92deg,#FFB35C,#FF6B1A 45%,#FF3D6E);
+  /* malha de fundo (mesh) — fica no TOPO/CANTOS da tela, nunca atrás do mascote */
+  --mesh:
+    radial-gradient(60% 38% at 0% 0%,rgba(255,107,26,.30),transparent 70%),
+    radial-gradient(50% 32% at 100% 4%,rgba(255,61,110,.22),transparent 70%),
+    radial-gradient(70% 40% at 60% -8%,rgba(167,139,250,.16),transparent 70%);
+
+  /* ---------- profundidade / brilho ---------- */
+  --e-1:0 1px 0 0 var(--glass-hi) inset,0 8px 24px -12px rgba(0,0,0,.7);
+  --e-2:0 1px 0 0 var(--glass-hi) inset,0 18px 40px -16px rgba(0,0,0,.8);
+  --e-3:0 1px 0 0 var(--glass-hi) inset,0 30px 70px -20px rgba(0,0,0,.85);
+  --glow-brasa:0 10px 36px -8px rgba(255,90,42,.65);
+  --glow-lima:0 0 0 1px rgba(198,244,50,.35),0 10px 34px -8px rgba(198,244,50,.55);
+  --glow-ouro:0 10px 34px -8px rgba(255,194,51,.55);
+  --glow-ai:0 10px 34px -8px rgba(124,108,255,.6);
+
+  /* ---------- categorias ---------- */
+  --cat-1:#38E1FF;--cat-2:#C6F432;--cat-3:#FFC233;--cat-4:#5BE38B;--cat-5:#FF7EB6;--cat-6:#A78BFA;--cat-7:#FF8A3D;
+
+  /* ---------- movimento (ver DESIGN-SYSTEM-v2.md §Movimento) ---------- */
+  --ease-out:cubic-bezier(.22,1,.36,1);        /* entra, desacelera — padrão */
+  --ease-in-out:cubic-bezier(.65,0,.35,1);     /* troca de tela */
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);  /* passa ~10% e volta: botões, chips, check */
+  --ease-pop:cubic-bezier(.18,1.9,.4,1);       /* exagerado: recompensa, figurinha */
+  --ease-in:cubic-bezier(.55,0,1,.45);         /* sai */
+  --d-instant:90ms;  /* press/tap */
+  --d-fast:160ms;    /* hover, toggle, chip */
+  --d-base:240ms;    /* cards, sheets pequenas */
+  --d-slow:380ms;    /* sheet grande, troca de aba */
+  --d-reward:620ms;  /* check burst, XP fill */
+  --d-party:1400ms;  /* confete, level up */
+}
+
+[data-theme="light"]{
+  color-scheme:light;
+  --bg:#F5F2EE; --bg-2:#EFEAE4;
+  --surface:#FFFFFF; --surface-2:#F7F4F0;
+  --glass:rgba(255,255,255,.72); --glass-2:rgba(255,255,255,.9);
+  --glass-line:rgba(20,10,0,.07); --glass-hi:rgba(255,255,255,.95);
+  --scrim:rgba(20,12,6,.42);
+  --text:#121214;          /* 18.6:1 em branco */
+  --text-2:#3D3D45;        /* 10.6:1 */
+  --text-3:#6B6B76;        /*  5.3:1 */
+  --text-on-brand:#140600;
+  --ink-brasa:#C2410C;     /* 5.2:1 */
+  --ink-ouro:#8A5A00;      /* 5.9:1 */
+  --ink-lima:#3F7D0A;      /* 5.1:1 */
+  --ink-violeta:#6D28D9;   /* 7.1:1 */
+  --ink-magma:#B4235A;     /* 6.3:1 */
+  --ink-ciano:#0E6F86;
+  --ink-rosa:#B0286A;
+  --danger:#C62828; --success:#3F7D0A; --warning:#8A5A00;
+  --g-text:linear-gradient(92deg,#E8590C,#D9480F 45%,#C2185B);
+  --mesh:
+    radial-gradient(60% 38% at 0% 0%,rgba(255,138,31,.26),transparent 70%),
+    radial-gradient(50% 32% at 100% 4%,rgba(255,61,110,.16),transparent 70%),
+    radial-gradient(70% 40% at 60% -8%,rgba(167,139,250,.14),transparent 70%);
+  --e-1:0 1px 0 0 var(--glass-hi) inset,0 1px 2px rgba(40,20,0,.06),0 8px 20px -10px rgba(60,30,0,.16);
+  --e-2:0 1px 0 0 var(--glass-hi) inset,0 2px 4px rgba(40,20,0,.05),0 18px 36px -16px rgba(60,30,0,.22);
+  --e-3:0 1px 0 0 var(--glass-hi) inset,0 30px 60px -20px rgba(60,30,0,.28);
+  --cat-1:#0891B2;--cat-2:#4D7C0F;--cat-3:#B45309;--cat-4:#15803D;--cat-5:#BE185D;--cat-6:#6D28D9;--cat-7:#C2410C;
+}
+@media (prefers-reduced-motion:reduce){
+  :root{--d-reward:1ms;--d-party:1ms;--d-slow:120ms;--d-base:120ms}
+}
